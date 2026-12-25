@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Scroll from Delhi to Kaho, at India's far eastern edge, at true scale, through one day and night to the next sunrise.">
+<meta property="og:title" content="How far is the Northeast?">
+<meta property="og:description" content="Scroll from Delhi to Kaho, at India's far eastern edge, at true scale, through one day and night to the next sunrise.">
+<title>How far is the Northeast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Hind:wght@600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--board:#ffcb05;--ink:#17130a;--lm:clamp(110px,24vh,200px);--gy:26%;--l:max(18px,env(safe-area-inset-left,0px));--r:max(18px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#0d1033;color:#fff;font:16px/1.45 "Hind Siliguri",Hind,system-ui,sans-serif}
+h1,h2{font-family:"Yatra One","Hind Siliguri",serif;font-weight:400;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--board);outline-offset:2px}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+#track{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain;outline:0}
+#track::-webkit-scrollbar{display:none}
+#world{position:relative;height:100%}
+#world>*{position:absolute}
+.lm{bottom:var(--gy);height:var(--lm);width:calc(var(--lm)*1.2);transform:translateX(-50%);overflow:visible;margin-bottom:-3px}
+.card{width:282px;transform:translateX(-50%);bottom:calc(var(--gy) + var(--lm) + 16px);background:#fffdf6;color:var(--ink);border-radius:6px;box-shadow:0 10px 30px rgba(5,5,30,.35)}
+.bd{background:var(--board);border:3px solid var(--ink);border-radius:6px 6px 0 0;padding:5px 10px 3px;text-align:center;line-height:1.15}
+.bd b{display:block;font-size:22px;font-weight:700}
+.bd i{font:600 16px/1.3 Hind,"Hind Siliguri",sans-serif;margin:0 5px}
+.card p{margin:0;padding:9px 13px 11px;font-size:15px;line-height:1.4}
+.card .d{display:block;font-weight:600;color:#a3261c;font-size:14px}
+.note{width:min(360px,74vw);transform:translateX(-50%);top:max(17%,112px);text-align:center;font-size:clamp(20px,2.3vw,25px);line-height:1.3;font-weight:500;text-shadow:0 1px 14px rgba(8,8,40,.6)}
+.pk{transform:translate(-50%,-100%);text-align:center;font-size:14px;line-height:1.25;white-space:nowrap;text-shadow:0 1px 8px rgba(8,8,40,.8)}.pk b{display:block;font-weight:600}
+.hero,.gate,.end{height:100%;top:0;padding:112px 0 0}
+.hero{left:var(--l);width:min(520px,calc(100vw - 36px))}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(32px,5vw,50px)}
+.hero p,.gate p,.end p{margin:0 0 10px;max-width:29em;font-size:17px;text-shadow:0 1px 10px rgba(8,8,40,.5)}
+.go{color:var(--board);font-weight:600}
+.gate>div,.end>div{width:min(560px,calc(100vw - 36px));margin:0 auto}
+.end>div{background:#fffdf6;color:var(--ink);border-radius:8px;padding:20px 22px;max-height:calc(100vh - 215px);overflow:auto;box-shadow:0 14px 40px rgba(40,20,20,.35)}
+.end{padding-top:104px}.end p{text-shadow:none;font-size:16px}.end a{color:#8c1f17}.end small{font-size:13px;display:block;line-height:1.45}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;text-shadow:0 1px 10px rgba(8,8,40,.6)}
+#km{font:400 clamp(28px,4.4vw,42px)/1.05 "Yatra One",serif;font-variant-numeric:tabular-nums}
+#hud>div:first-child{background:rgba(16,22,62,.62);border-radius:6px;padding:7px 13px 5px;margin-left:-6px}#sun{font-size:17px;font-weight:600;color:#ffdc5a}#sc{flex:none;background:var(--board);color:var(--ink);font-weight:600;font-size:13px;border-radius:4px;padding:3px 9px;text-shadow:none}
+#bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 var(--r) 0 var(--l);transition:opacity .5s}
+#bar button,#bar select,.end button{min-height:44px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:#14163c;color:#fff;padding:0 14px;font-size:16px;font-weight:500}
+#bar select{width:142px}#bar button[aria-pressed=true],.end button{background:var(--board);color:var(--ink);border-color:var(--ink)}
+.rec #bar{opacity:0}.rec #bar:focus-within:has(:focus-visible){opacity:1}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;width:max-content;max-width:min(480px,calc(100vw - 36px));background:#14163c;border-radius:6px;padding:9px 14px;font-size:15px;text-align:center}
+@media(max-height:650px){.card{transform:none;margin-left:calc(var(--lm)*.62);bottom:calc(var(--gy) + 14px)}.hero,.gate{padding-top:84px}.end{padding-top:76px}.end>div{max-height:calc(100vh - 145px)}.note{top:84px;font-size:18px}h1,h2{font-size:32px}.hero p,.gate p{font-size:15px;margin-bottom:5px}}
+@media(max-width:420px){#bar{flex-wrap:nowrap}#bar{gap:6px}#bar button{padding:0 11px}#bar select{width:118px}#sun{font-size:16px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="track" tabindex="0" aria-label="Delhi to Kaho at true scale. Scroll sideways."><div id="world">
+<section class="hero"><h1>How far is the Northeast?</h1>
+<p>Travel from Delhi to Kaho, a village at India’s far eastern edge. The gaps are true to scale: one pixel is 100 metres.</p>
+<p>The sun is just coming up in Delhi. Travel through a day and a night, and meet the next sunrise in the far east.</p><p class="go">Scroll, swipe or press → to leave</p></section>
+</div></div>
+<div id="hud"><div><div id="km">0 km</div><div id="sun"></div></div><div id="sc">1 pixel = 100 m</div></div>
+<div id="bar"><select id="jump" aria-label="Jump to a stop"></select><button data-m="cruise" id="b1" aria-pressed="false">Cruise</button><button data-m="fast" id="b2" aria-pressed="false">Fast</button><button data-m="plane" id="b3" aria-pressed="false">Plane</button></div>
+<div id="msg" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- drawings: 240 x 200, ground at y=200, light from the east (right) ---------- */
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const flags=(x1,y1,x2,y2,n=9)=>`<path d="M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+22} ${x2} ${y2}" fill="none" stroke="#f3ead8" stroke-width="1.2"/>`+rep(n,i=>{const t=(i+.5)/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t+44*t*(1-t);return `<path d="M${x-5} ${y}h10v11h-10z" fill="${['#2f6fc4','#f7f3e8','#d63b2f','#2f9a55','#f5c22b'][i%5]}"/>`});
+const pine=(x,h,c='#1e4a3c')=>`<path d="M${x} ${200-h}l${h*.2} ${h*.42}h-${h*.09}l${h*.15} ${h*.46}h-${h*.52}l${h*.15}-${h*.46}h-${h*.09}z" fill="${c}"/><path d="M${x-2} 200v-${h*.13}h4v${h*.13}z" fill="#3d2a20"/>`;
+const ART={
+gate:`<path d="M48 200V52h144v148h-46v-74a26 26 0 0 0-52 0v74z" fill="#e2b27a"/><path d="M48 200V52h22v148z" fill="#a8744c"/><path d="M94 200v-74a26 26 0 0 1 12-22v96z" fill="#8a5a3c"/><path d="M40 44h160v10H40zM56 30h128v14H56zM74 18h92v12H74z" fill="#f0c78f"/><path d="M40 54h160v4H40zM48 92h40v4H48zM152 92h40v4h-40z" fill="#a8744c"/><path d="M100 18q20-14 40 0z" fill="#e2b27a"/><path d="M60 118h20v82H60zM160 118h20v82h-20z" fill="#b98456"/><path d="M186 58h6v142h-6z" fill="#ffe2ae"/><path d="M116 200q-7-11 4-24 11 13 4 24z" fill="#ff9d2e"/>`,
+taj:`<path d="M0 182h240v18H0z" fill="#cfd0e6"/><path d="M0 182h240v4H0z" fill="#fff"/>${[14,220].map(x=>`<path d="M${x-5} 182l2-112h8l2 112z" fill="#dfe0f0"/><path d="M${x-7} 70h14v4h-14zM${x-6} 108h13v3h-13zM${x-6} 145h13v3h-13z" fill="#fff"/><path d="M${x-5} 68q5-14 11 0z" fill="#f3f3fb"/>`).join('')}<path d="M52 182v-68h136v68z" fill="#ecebf6"/><path d="M52 182v-68h22v68z" fill="#b9bad8"/><path d="M98 102h44v80H98z" fill="#fbfaff"/><path d="M106 182v-48q14-24 28 0v48z" fill="#8f90b8"/>${[60,79,150,169].map(x=>`<path d="M${x} 146v-14q6-11 12 0v14zM${x} 178v-16q6-11 12 0v16z" fill="#9fa0c6"/>`).join('')}<path d="M94 102c-16-26 6-46 26-60 20 14 42 34 26 60z" fill="#f6f5fd"/><path d="M94 102c-16-26 6-46 26-60-14 20-20 38-10 60z" fill="#c3c4df"/><path d="M119 26h2v18h-2z" fill="#f5c22b"/><path d="M66 114c-6-12 6-18 11-24 6 6 17 12 11 24zM152 114c-6-12 6-18 11-24 6 6 17 12 11 24z" fill="#e2e2f2"/>`,
+rumi:`<path d="M36 200V96q0-14 14-14h140q14 0 14 14v104h-34v-46q0-54-50-72-50 18-50 72v46z" fill="#d9a066"/><path d="M36 200V96q0-14 14-14h10v118z" fill="#96613f"/><path d="M58 200v-50c0-60 30-86 62-104 32 18 62 44 62 104v50h-16v-46c0-46-22-68-46-82-24 14-46 36-46 82v46z" fill="#f0c48a"/><path d="M74 200v-46c0-46 22-68 46-82 24 14 46 36 46 82v46h-14v-40c0-34-16-52-32-62-16 10-32 28-32 62v40z" fill="#a66e48"/>${rep(9,i=>{const a=Math.PI*(1-(i+.5)/9),x=120+58*Math.cos(a),y=126-72*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="5" fill="#ffe1ae"/>`})}<path d="M112 46v-12h16v12z" fill="#f0c48a"/><path d="M110 34q10-18 20 0z" fill="#ffe1ae"/>${[40,194].map(x=>`<path d="M${x-7} 82V66h14v16z" fill="#e6b177"/><path d="M${x-9} 66q9-16 18 0z" fill="#ffe1ae"/>`).join('')}`,
+ghat:`<path d="M0 130h168v70H0z" fill="#b5694a"/>${rep(7,i=>`<path d="M0 ${130+i*10}h${120+i*14}v5H0z" fill="#e39a6a"/>`)}<path d="M18 130V74q14-46 28 0v56z" fill="#d6543c"/><path d="M18 130V74q5-22 14-34v90z" fill="#8f3327"/><path d="M62 130V92q10-34 20 0v38z" fill="#f2c27a"/><path d="M62 130V92q3-14 10-24v62z" fill="#b98046"/><path d="M96 130v-46h34v46z" fill="#e7b98a"/><path d="M102 112v-14q5-8 10 0v14zM116 112v-14q5-8 10 0v14z" fill="#6d3a34"/><path d="M31 40V22l14 5-14 6M71 68V52l12 4-12 5" fill="#ff8a1f"/>${[10,40,74,108,138].map((x,i)=>`<circle cx="${x+8}" cy="${148+i*9}" r="9" fill="#ffb13d" opacity=".3"/><circle cx="${x+8}" cy="${148+i*9}" r="3" fill="#ffe08a"/>`).join('')}<path d="M172 186q30 12 66-2-6 20-22 20h-26q-14 0-18-18z" fill="#4a2b2b"/><path d="M196 186q0-18 8-20 8 2 8 20z" fill="#f5a13a"/><circle cx="204" cy="160" r="5" fill="#5b3526"/>`,
+bodh:`<path d="M30 200v-24h180v24z" fill="#a98563"/><path d="M52 176v-26h136v26z" fill="#c9a379"/><path d="M88 150l16-112h32l16 112z" fill="#dcb88c"/><path d="M88 150l16-112h10l-6 112z" fill="#8d6a4f"/>${rep(8,i=>`<path d="M${90+i*2} ${138-i*13}h${60-i*4}v3H${90+i*2}z" fill="#8d6a4f"/>`)}<path d="M106 38q14-16 28 0z" fill="#f2d5ab"/><path d="M118 8h4v22h-4z" fill="#f5c22b"/>${[58,166].map(x=>`<path d="M${x} 150l5-38h6l5 38z" fill="#cda67b"/>`).join('')}<path d="M108 176v-22q12-16 24 0v22z" fill="#4e352b"/><circle cx="120" cy="163" r="5" fill="#f5c22b"/><path d="M113 176q7-14 14 0z" fill="#f5c22b"/><path d="M222 200q-4-44 0-70h5q0 36 3 70z" fill="#4a3529"/><circle cx="226" cy="112" r="28" fill="#2f6a4c"/><circle cx="210" cy="130" r="17" fill="#245540"/><circle cx="236" cy="104" r="14" fill="#4b8a5f"/>`,
+nal:`<path d="M0 200v-26h240v26z" fill="#8c4a36"/><path d="M40 174v-44h150v44z" fill="#b5654a"/><path d="M64 130V92h100v38z" fill="#c97a58"/><path d="M84 92V62h60v30z" fill="#dd9069"/><path d="M40 174v-44h16v44zM64 130V92h14v38zM84 92V62h10v30z" fill="#7a3c2d"/>${rep(12,i=>`<path d="M${100+i*1.5} ${174-i*7}h${36}v4h-36z" fill="#f0ae86"/>`)}<path d="M40 130h150v4H40zM64 92h100v4H64zM84 62h60v4H84z" fill="#f0ae86"/><path d="M178 174v-30q12-16 24 0v30z" fill="#dd9069"/>${[6,20,212,226].map(x=>`<path d="M${x} 174v-14h9v14z" fill="#a4573f"/>`).join('')}`,
+train:`<path d="M-30 200q70-26 140-18t160 0v18z" fill="#2d6b4a"/>${rep(12,i=>`<ellipse cx="${-14+i*24}" cy="${194-(i%2)*4}" rx="14" ry="8" fill="${i%2?'#3f8a5b':'#24583e'}"/>`)}<path d="M-20 170h280v5H-20z" fill="#5b4a48"/><path d="M8 164v-46h78v46z" fill="#2667b0"/><path d="M4 112h86v8H4z" fill="#e9eef8"/><path d="M16 126h16v16H16zM40 126h16v16H40zM64 126h16v16H64z" fill="#ffdf8a"/><path d="M104 164v-56h36v56z" fill="#1f56a0"/><path d="M99 102h46v8H99z" fill="#e9eef8"/><path d="M112 118h20v16h-20z" fill="#ffdf8a"/><path d="M140 164v-34h66q8 0 8 8v26z" fill="#2f78c8"/><path d="M140 130h66q5 0 7 5h-73z" fill="#8fc0f2"/><path d="M186 130l-3-24h16l-3 24z" fill="#23262f"/><path d="M160 130q6-14 12 0z" fill="#f5c22b"/><path d="M210 158h16l-8 10h-10z" fill="#c4362b"/>${[24,70,114,136,162,186,206].map(x=>`<circle cx="${x}" cy="165" r="7.500" fill="#1b1d26"/><circle cx="${x}" cy="165" r="3" fill="#c9cddb"/>`).join('')}<circle cx="182" cy="90" r="12" fill="#e7e4ef" opacity=".85"/><circle cx="164" cy="74" r="16" fill="#e7e4ef" opacity=".65"/><circle cx="138" cy="60" r="20" fill="#e7e4ef" opacity=".4"/>`,
+kam:`<path d="M-10 200q60-32 130-30t130 30z" fill="#2a5a44"/><path d="M40 176v-28h160v28z" fill="#c9793f"/><path d="M40 148h160v5H40z" fill="#f4c77d"/><path d="M62 148c-8-44 14-78 34-90 20 12 42 46 34 90z" fill="#e8dcc2"/><path d="M62 148c-8-44 14-78 34-90-12 24-18 56-14 90z" fill="#a08d78"/>${[70,92,112].map((y,i)=>`<path d="M${80-i*7} ${y+8}q${16+i*7} 8 ${32+i*14} 0" fill="none" stroke="#a08d78" stroke-width="2"/>`).join('')}<path d="M94 32h4v28h-4z" fill="#f5c22b"/><circle cx="96" cy="42" r="6" fill="#f5c22b"/>${[146,178].map(x=>`<path d="M${x-14} 148c-3-22 6-36 14-42 8 6 17 20 14 42z" fill="#e0d2b6"/><path d="M${x-1} 92h3v16h-3z" fill="#f5c22b"/>`).join('')}<path d="M84 176v-18q12-12 24 0v18z" fill="#5a2620"/><path d="M96 34l18 5-18 7z" fill="#d2342a"/>`,
+root:`<path d="M-10 200V70q26-8 44 6l14 124zM250 200V64q-28-6-44 10l-14 126z" fill="#2b5a47"/><path d="M104 200l4-150h26l5 150z" fill="#d9ecf5"/><path d="M104 200l4-150h7l-2 150z" fill="#9cc4da"/><path d="M96 200q24-12 50 0z" fill="#fff"/><path d="M80 56q40-20 84 0l-6 12H88z" fill="#1f463a"/><g fill="none" stroke="#6e4a34" stroke-linecap="round"><path d="M24 136q96-26 192 0" stroke-width="11"/><path d="M24 118q96-22 192 0M20 160q60-34 100-30t100 30" stroke-width="5"/>${rep(9,i=>`<path d="M${44+i*19} ${110+Math.abs(4-i)*1.6}l${i%2?5:-5} 20" stroke-width="3"/>`)}<path d="M26 200q4-50-4-120M214 200q-6-50 6-126" stroke-width="13"/></g><path d="M26 131q94-24 188 0" stroke="#a8795a" stroke-width="3" fill="none"/><circle cx="16" cy="66" r="34" fill="#336e52"/><circle cx="40" cy="50" r="22" fill="#418362"/><circle cx="226" cy="60" r="34" fill="#336e52"/><circle cx="206" cy="42" r="20" fill="#4c9470"/>`,
+rhino:`<path d="M34 118c6-30 40-40 74-36 22-10 46-6 58 8 14-4 24 4 30 14l12 12 8-20 5 28c4 8 2 16-8 18-12 4-24 2-32-2-6 8-12 14-18 16l2 42h-24l-4-34H92l-6 34H62l-2-36c-20-4-30-22-26-44z" fill="#8d8a95"/><path d="M34 118c-4 22 6 40 26 44l2 36h24l6-34h45l4 34h24l-2-42c-30 10-96 14-129-38z" fill="#5f5c6b"/><path d="M96 84q-14 34 2 76M150 84q20 30-2 70M60 98q-10 26 4 58" fill="none" stroke="#4d4a59" stroke-width="3"/><path d="M168 92l2-16 10 13zM180 95l8-14 5 17z" fill="#77747f"/><circle cx="196" cy="112" r="2.800" fill="#17151d"/><path d="M36 112q-12 14-8 34" fill="none" stroke="#5f5c6b" stroke-width="4"/><path d="M108 82q34-10 58 8 14-4 24 6" fill="none" stroke="#c9c5cf" stroke-width="3"/>${rep(30,i=>`<path d="M${-14+i*9} 202q${i%2?6:-5}-${18+(i*7)%22} ${i%3?10:-7}-${32+(i*11)%26}q-1 ${22} 0 ${50+(i*11)%8}z" fill="${['#a8a04c','#7d8a42','#c4b45c'][i%3]}"/>`)}`,
+maj:`<path d="M52 200v-52h5v52zM96 200v-52h5v52zM140 200v-52h5v52zM180 200v-52h5v52z" fill="#5a4030"/><path d="M44 146h150v8H44z" fill="#7b573c"/><path d="M56 146v-40h126v40z" fill="#c79a5e"/>${rep(12,i=>`<path d="M${56+i*11} 106h2v40h-2z" fill="#9a7142"/>`)}<path d="M104 146v-30h20v30z" fill="#4a3226"/><path d="M36 110l28-48h112l30 48z" fill="#b18a4a"/><path d="M36 110l28-48h22l-18 48z" fill="#7d5d33"/><path d="M36 110h170v5H36z" fill="#e0bd74"/><path d="M104 154h20l-14 46H92z" fill="#8f6846"/><path d="M-26 186q34 14 72 0-6 18-20 18H-4q-16 0-22-18z" fill="#3a2a2a"/><path d="M8 186v-34" stroke="#3a2a2a" stroke-width="3"/><path d="M212 200q2-60-4-96" stroke="#5b4632" stroke-width="5" fill="none"/>${[-60,-20,20,60,100].map(a=>`<path d="M208 104q20-14 38 4-20-4-38-4z" transform="rotate(${a-60} 208 104)" fill="#3f8a5b"/>`).join('')}`,
+kund:`<path d="M-20 200v-26q60-20 140-10t140 8v28z" fill="#3f8fa8"/><path d="M10 184q50-10 90 0M130 178q44-6 90 4M60 194q50-8 110 0" stroke="#cfeef4" stroke-width="3" fill="none"/><path d="M-10 200q-2-40 30-42t38 42zM182 200q0-54 34-54t42 54z" fill="#6f7584"/><path d="M196 160q10-16 26-14 24 6 34 54h-20q-6-34-40-40z" fill="#a4aab6"/><path d="M96 170q4-22 26-20t26 22z" fill="#7d8492"/><path d="M124 150q20 2 24 22h-14z" fill="#b5bbc6"/><path d="M120 150V60h4v90z" fill="#6b4630"/><path d="M124 62c22-6 34 4 36 22-12-6-24-4-36 2zM120 66q-12 2-14 10 8 0 14 4z" fill="#dfe6ee"/><path d="M124 62c22-6 34 4 36 22-4-8-16-14-36-14z" fill="#fff"/>${pine(30,92,'#1f5442')}${pine(210,104,'#286650')}`,
+wal:`${pine(18,120)}${pine(44,92,'#2a604c')}${pine(222,126,'#2a604c')}<path d="M70 200v-14h100v14zM82 186v-12h76v12z" fill="#b9bcc6"/><path d="M100 174l6-86h28l6 86z" fill="#d9dbe2"/><path d="M100 174l6-86h9l-4 86z" fill="#8c8f9d"/><path d="M106 88l14-18 14 18z" fill="#eceef3"/><path d="M108 116h24v26h-24z" fill="#3b3d4b"/><path d="M178 200V36h3v164z" fill="#e8e8ee"/><path d="M181 38h48v11h-48z" fill="#ff9933"/><path d="M181 49h48v11h-48z" fill="#fff"/><path d="M181 60h48v11h-48z" fill="#138808"/><circle cx="205" cy="54.500" r="4" fill="none" stroke="#1b2a86" stroke-width="1.500"/>`,
+dong:`<path d="M-30 200q80-40 150-36t150 36z" fill="#6b7f3c"/><path d="M60 172q60-14 170 14l40 14h-60q-60-26-150-28z" fill="#b9ad54"/><path d="M4 184l36-52 40 48z" fill="#e8672e"/><path d="M4 184l36-52 6 52z" fill="#9e3a20"/><path d="M40 132l14 50h-20z" fill="#5b2418"/>${[[128,1],[152,.92]].map(([x,s])=>`<g transform="translate(${x} 168) scale(${s})"><path d="M-7 0l1-26h12l1 26h-5l-2-16-2 16z" fill="#2b2a44"/><path d="M-9-24q0-22 9-22t9 22z" fill="${x>140?'#c4362b':'#2667b0'}"/><path d="M4-44q5 4 5 20h-4z" fill="#ffd98a"/><circle cy="-52" r="7" fill="#7a4a33"/><path d="M-8-52a8 8 0 0 1 16 0z" fill="#23202f"/></g>`).join('')}${pine(214,86,'#24503d')}`,
+kib:`<path d="M-30 200v-62q40-2 56 62zM270 200v-70q-44 4-60 70z" fill="#4d6a4a"/><path d="M20 200q100-22 200 0z" fill="#3f9db0"/><path d="M50 194q60-8 130 0" stroke="#d7f3f5" stroke-width="3" fill="none"/><path d="M14 146V84h8v62zM218 146V84h8v62z" fill="#7d4a34"/><path d="M18 86q102 84 204 0M18 140q102 28 204 0" fill="none" stroke="#e9dfcd" stroke-width="2.500"/>${rep(15,i=>{const t=(i+1)/16,x=18+204*t;return `<path d="M${x} ${86+168*t*(1-t)}V${140+56*t*(1-t)}" stroke="#e9dfcd" stroke-width="1.200"/>`})}<path d="M18 143q102 28 204 0" fill="none" stroke="#7d4a34" stroke-width="6"/>${flags(18,84,222,84,15)}`,
+kaho:`${flags(0,74,126,60,10)}${flags(126,60,246,82,10)}<path d="M124 200V56h4v144z" fill="#6b4630"/>${pine(232,108)}${pine(4,96,'#2a604c')}<path d="M24 200v-44h84v44z" fill="#a5673f"/><path d="M24 156h84v4H24zM24 170h84v2H24zM24 184h84v2H24z" fill="#7a4429"/><path d="M12 158l24-34h62l24 34z" fill="#c4473a"/><path d="M12 158l24-34h18l-16 34z" fill="#8a2c25"/><path d="M56 200v-30h20v30z" fill="#3d231a"/><path d="M144 200v-34h66v34z" fill="#b5774a"/><path d="M134 168l18-28h54l16 28z" fill="#3f7fae"/><path d="M134 168l18-28h14l-12 28z" fill="#285a80"/><path d="M164 176h16v14h-16z" fill="#ffdf8a"/>`
+};
+/* ---------- the route: straight lines between real coordinates ---------- */
+const S=[
+{n:'New Delhi',h:'नई दिल्ली',a:'gate',p:[28.6129,77.2295]},
+{n:'Agra',h:'आगरा',a:'taj',p:[27.1751,78.0421],t:'The Taj Mahal. Many first trips to India turn back here. You’ve barely begun.'},
+{n:'Lucknow',h:'लखनऊ',a:'rumi',p:[26.8605,80.9159],t:'Rumi Darwaza went up in the 1780s as famine relief: the Nawab gave people work by building.'},
+{n:'Varanasi',h:'वाराणसी',a:'ghat',p:[25.3069,83.0103],t:'The ghats all face east. For centuries, people here have come to the river to wait for the sun.'},
+{n:'Bodh Gaya',h:'बोधगया',a:'bodh',p:[24.6959,84.9914],t:'Tradition says the Buddha sat under this tree facing east, and was enlightened by dawn.'},
+{n:'Nalanda',h:'नालंदा',a:'nal',p:[25.1366,85.4426],t:'Founded around 427 CE. The monk Xuanzang came here from China, on foot and horseback, to study.'},
+{n:'Darjeeling',h:'दार्जिलिंग',o:'দার্জিলিং',a:'train',p:[27.041,88.2663],t:'The toy train runs on rails just two feet apart. On clear mornings, Kangchenjunga turns pink first.'},
+{n:'The Chicken’s Neck',k:'Siliguri Corridor',h:'सिलीगुड़ी',o:'শিলিগুড়ি',a:'neck',p:[26.7,88.42],t:'India narrows to about 22 km here. It’s the only land link to eight states and over 40 million people.'},
+{n:'Guwahati',h:'गुवाहाटी',o:'গুৱাহাটী',a:'kam',p:[26.1664,91.7055],t:'Kamakhya has no idol. Its sanctum holds a rock kept wet by a spring, and its festival honours the goddess’s period.'},
+{n:'Cherrapunji',k:'Sohra',h:'चेरापूंजी',a:'root',p:[25.284,91.721],t:'26 metres of rain fell in one year here, 1860–61. Khasi villages grow their bridges from living roots.'},
+{n:'Kaziranga',h:'काज़ीरंगा',o:'কাজিৰঙা',a:'rhino',p:[26.5775,93.1711],t:'Home to 2,613 one-horned rhinos at the 2022 count, more than anywhere else on Earth.'},
+{n:'Majuli',h:'माजुली',o:'মাজুলী',a:'maj',p:[27,94.217],t:'A giant island in the Brahmaputra, famous for its mask makers. The river has eaten about a third of it.'},
+{n:'Dhola–Sadiya Bridge',h:'ढोला–सदिया',o:'ধলা–শদিয়া',a:'bridge',p:[27.7986,95.6761],t:'This bridge is drawn to scale: 9.15 km, or 92 pixels. Arunachal begins just beyond it.'},
+{n:'Parshuram Kund',h:'परशुराम कुंड',a:'kund',p:[27.8775,96.3592],t:'Legend says Parashurama’s axe was stuck to his hand until he washed it in this river, the Lohit.'},
+{n:'Walong',h:'वालोंग',a:'wal',p:[28.13,97.02],c2:1,t:'In 1962, outnumbered Indian troops held this valley for about three weeks. A memorial stands here.'},
+{n:'Dong',h:'डोंग',a:'dong',p:[28.17,97.0417],t:'Known for India’s first sunrise. People start climbing at 3 am to stand in it.'},
+{n:'Kibithu',h:'किबिथू',a:'kib',p:[28.2803,97.0178],t:'One of India’s easternmost towns. The Lohit has only just crossed into the country.'},
+{n:'Kaho',h:'काहो',a:'kaho',p:[28.3036,97.0222],t:'The village at the end. 65 people in the 2011 census, mostly Meyor, a small Buddhist community. The border is a few km on.'}];
+const R=6371,rad=Math.PI/180;
+const hav=(a,b)=>{const s=Math.sin,c=Math.cos,x=s((b[0]-a[0])*rad/2)**2+c(a[0]*rad)*c(b[0]*rad)*s((b[1]-a[1])*rad/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+let acc=0;S.forEach((s,i)=>{if(i)acc+=hav(S[i-1].p,s.p);s.km=acc});
+const TOT=acc,WI=S.findIndex(s=>s.c2),WK=S[WI].km,A=10,B=200; /* px per km in each part */
+const at=km=>{let i=1;while(i<S.length-1&&S[i].km<km)i++;const a=S[i-1],b=S[i],t=Math.max(0,Math.min(1,(km-a.km)/(b.km-a.km)));return [a.p[0]+(b.p[0]-a.p[0])*t,a.p[1]+(b.p[1]-a.p[1])*t]};
+const lonKm=L=>{for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];if(L<=b.p[1])return a.km+(b.km-a.km)*(L-a.p[1])/(b.p[1]-a.p[1])}return TOT};
+const PK=[['Nanda Devi',7816,79.97],['Dhaulagiri',8167,83.49],['Everest',8849,86.925],['Namcha Barwa, in Tibet',7782,95.06]].map(([n,m,l])=>({n,m,km:lonKm(l)}));
+/* sunrise in minutes after midnight IST, for today */
+const now=new Date(),doy=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5);
+const rise=([la,lo])=>{const g=2*Math.PI/365*(doy-1),c=Math.cos,s=Math.sin;
+ const eq=229.18*(.000075+.001868*c(g)-.032077*s(g)-.014615*c(2*g)-.040849*s(2*g));
+ const d=.006918-.399912*c(g)+.070257*s(g)-.006758*c(2*g)+.000907*s(2*g)-.002697*c(3*g)+.00148*s(3*g);
+ const ha=Math.acos(c(90.833*rad)/(c(la*rad)*c(d))-Math.tan(la*rad)*Math.tan(d))/rad;return 720-4*(lo+ha)-eq+330};
+const setAt=q=>{const a=rise(q);return 2*(720-4*q[1]+330-EQ)-a};
+const g0=2*Math.PI/365*(doy-1),EQ=229.18*(.000075+.001868*Math.cos(g0)-.032077*Math.sin(g0)-.014615*Math.cos(2*g0)-.040849*Math.sin(2*g0));
+const DR=rise(S[0].p),N=n=>Math.round(n).toLocaleString('en-IN');
+/* one clock for the whole trip: sunrise in Delhi, sunset at Guwahati, next sunrise at Dong */
+const SS=setAt(S[8].p),D2=rise(S[15].p)+1440,NF=[0,.07,.26,.4,.66,.78,.935,1];
+S.forEach((s,i)=>s.t0=i<=8?DR+(SS-DR)*s.km/S[8].km:i<=15?SS+(D2-SS)*NF[i-8]:D2+(i===16?32:45));
+const timeAt=km=>{let i=1;while(i<S.length-1&&S[i].km<km)i++;const a=S[i-1],b=S[i];return a.t0+(b.t0-a.t0)*Math.max(0,Math.min(1,(km-a.km)/(b.km-a.km)))};
+const tick=m=>{m=Math.round(m)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
+const NOTES=[
+[45,'India Gate is 42 metres tall. Here, that’s less than half a pixel. The drawings are oversized; the gaps are real.'],
+[250,'You’ve passed the Taj. Nine-tenths of the journey is still ahead.'],
+[405,'That white wall in the distance is the Himalaya. It will follow you all the way.'],
+[620,'On foot, every 300 pixels would be a full day’s walk.'],
+[1085,'Everything so far was the Ganga plain. Flat, crowded, ancient.'],
+[1225,'Those are Himalayan giants, placed at their real longitude. You’d need a very clear day to see them.'],
+[S[7].km+66,'You’re through the Neck. Bhutan to the north, Bangladesh to the south.'],
+[S[7].km+165,'Officially, the Northeast begins about here. You’ve already come over 1,500 km.'],
+[S[7].km+265,'India keeps one clock for all of this. Assam’s tea gardens traditionally set theirs an hour ahead.'],
+[S[9].km+104,`Night already. The sun set here ${Math.round(setAt(S[0].p)-SS)} minutes before it did in Delhi.`],
+[S[11].km+62,'From here on, most people you know have never been.'],
+[S[12].km+34,'Welcome to Arunachal: land of the dawn-lit mountains.'],
+[S[13].km+36,'The valley closes in. One road, one river.']];
+const N2=[[S[15].km+3.1,'Kunming, in China, is closer to you now than Kolkata.'],[S[15].km+6.2,'Hanoi is closer than Delhi.'],[S[15].km+9.3,'Same country. Same clock. A whole other morning.']];
+/* ---------- layout ---------- */
+const track=$('track'),world=$('world'),cv=$('sky'),cx=cv.getContext('2d');
+let W,H,I,G0,G1,E0,total,GY;
+const X=(km,c2)=>c2?G1+(km-WK)*B:I+km*A;
+const sx=s=>X(s.km,S.indexOf(s)>=WI);
+const kmAt=x=>x<G0?Math.max(0,Math.min(WK,(x-I)/A)):Math.max(WK,Math.min(TOT,WK+(x-G1)/B));
+const art=s=>{
+ if(s.a==='neck')return `<svg class="lm" style="left:${sx(s)}px;width:220px" viewBox="0 0 220 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>`;
+ return `<svg class="lm" style="left:${sx(s)}px" viewBox="0 0 240 200" aria-hidden="true">${ART[s.a]}</svg>`};
+const own=s=>{const x=sx(s);
+ if(s.a==='neck')return `<div style="left:${x-110}px;width:220px;bottom:var(--gy);height:66px;text-align:center;font-weight:600;font-size:15px;line-height:1.2;text-shadow:0 0 3px #0a0a30,0 1px 8px #0a0a30"><span style="float:left;text-align:left">Nepal<br>side</span><span style="float:right;text-align:right">Bangladesh<br>side</span><div style="position:absolute;inset:auto 0 0 0;height:26px;background:var(--board);color:var(--ink);border:3px solid var(--ink);text-shadow:none;line-height:21px">22 km, to scale</div></div>`;
+ if(s.a==='bridge')return `<svg style="left:${x-46}px;bottom:calc(var(--gy) - 8px);width:92px;height:40px;overflow:visible" viewBox="0 0 92 40" aria-hidden="true"><path d="M-30 32h152v14H-30z" fill="#3f8fa8"/>${rep(16,i=>`<path d="M${2+i*5.700} 20h2v14h-2z" fill="#8f94a8"/>`)}<path d="M0 15h92v6H0z" fill="#e6e8f0"/><path d="M0 15h92v2H0z" fill="#ffcb05"/></svg>`;
+ return art(s)};
+function build(){
+ W=innerWidth;H=innerHeight;GY=H*.74;
+ const old=total?track.scrollLeft/total:0;
+ I=W>700?Math.round(W*.74):Math.round(W*.56);
+ G0=I+WK*A+Math.round(W*.2);const gw=Math.max(W,640);G1=G0+gw+Math.min(260,W*.4);
+ E0=X(TOT,1)+Math.max(330,W*.4);total=E0+W;world.style.width=total+'px';
+ world.querySelectorAll('.x').forEach(e=>e.remove());
+ let h='';
+ S.forEach((s,i)=>{h+=own(s);if(!i)return;
+  h+=`<div class="card" style="left:${sx(s)}px"><div class="bd"><i>${s.h}</i>${s.o?`<i>${s.o}</i>`:''}<b>${s.n}</b></div><p><span class="d">${s.k?s.k+', ':''}${N(s.km)} km from Delhi, ${tick(s.t0)}</span>${s.t}</p></div>`});
+ NOTES.forEach(([k,t])=>h+=`<div class="note" style="left:${X(k)}px">${t}</div>`);
+ N2.forEach(([k,t])=>h+=`<div class="note" style="left:${X(k,1)}px">${t}</div>`);
+ PK.forEach(p=>h+=`<div class="pk" style="left:${X(p.km)}px;top:${GY-H*(.2+(p.m-7700)/14000)-8}px"><b>${p.n}</b>${p.m.toLocaleString('en-IN')} m</div>`);
+ h+=`<section class="gate" style="left:${G0}px;width:${gw}px"><div><h2>Now slow down</h2><p>The last four stops sit within 20 km of each other. At this scale they’d land on top of one another.</p><p>So we’re zooming in 20 times. Each pixel is now 5 metres. If the whole journey were drawn this way, it would be ${N(TOT*B/1000)} thousand pixels long.</p><p class="go">It’s the next morning. Look up.</p></div></section>`;
+ h+=`<section class="end" style="left:${E0}px;width:${W}px"><div><h2>Good morning, India.</h2><p>You’ve come <b>${N(TOT)} km</b> from Delhi, stop to stop. You left at sunrise, ${tick(DR)}, and met the next one at Dong at ${tick(D2)}. When Dong got its sun, Delhi still had <b>${Math.round(DR-rise(S[15].p))} minutes</b> to wait.</p><p><b>Going for real?</b> Indian visitors need an Inner Line Permit for Arunachal Pradesh. It can be applied for online. Check the rules for border villages before you leave.</p><p><button id="home">Back to Delhi</button></p><small>The clock is one imagined non-stop day and night; the real trip takes days. Distances are straight lines between stops, so roads are much longer. Sunrise and sunset are calculated for today and a flat horizon. Kaho is among India’s easternmost villages; the map’s extreme eastern tip is mountain, further on. Idea inspired by <a href="https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html" target="_blank" rel="noopener">If the Moon Were Only 1 Pixel</a> by Josh Worth. A Travel with Supriya journey.</small></div></section>`;
+ const t=document.createElement('template');t.innerHTML=h;[...t.content.children].forEach(e=>e.classList.add('x'));world.append(t.content);
+ const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ track.scrollLeft=old*total;draw();
+}
+/* ---------- scene ---------- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const KEY=[ /* phase (0 Delhi sunrise, 1 sunset, 2 next sunrise), sky top, middle, horizon, far peaks, hills, ground, front, snow */
+[0,'#2f4688','#80608f','#ffb46e','#c79bb0','#6a6488','#6d7048','#3f4a36','#ffe0c4'],
+[.12,'#2767ad','#5b93cd','#ffe3b0','#9db6d6','#6f8f9a','#8f9a4c','#4f6838','#ffffff'],
+[.3,'#1f63b4','#4d93d6','#c4e2f5','#8fb0d6','#62908a','#8fa04a','#4a6c38','#ffffff'],
+[.75,'#2263ae','#5593cc','#e6e2cc','#93add0','#5b8a78','#6f9450','#3f6640','#ffffff'],
+[.92,'#36559a','#8f7fb0','#ffc06a','#b59bbb','#55707c','#5f7d4a','#365640','#ffe6c2'],
+[1,'#33407f','#a0587f','#ff8a55','#a97a9f','#4c4f74','#46604a','#2a4438','#ffc7a6'],
+[1.08,'#1c2459','#4b3b7c','#b0608a','#6c5f98','#33386a','#2c4448','#1c3036','#b79ac0'],
+[1.2,'#0b0e30','#1a1f58','#3b3a7c','#4c4e90','#26295f','#22344a','#151f36','#8d90c4'],
+[1.8,'#0b0e30','#1a1f58','#3b3a7c','#4c4e90','#26295f','#22344a','#151f36','#8d90c4'],
+[1.92,'#1a2256','#4a448c','#a8648f','#8a78ae','#3d3f78','#2c4a50','#1c3140','#d9b6cc'],
+[2,'#34508f','#a87aa0','#ffb46e','#d0a5b8','#5d6385','#46704a','#294d3e','#ffdcc0'],
+[3,'#3f69aa','#d49a92','#ffd884','#e0bfae','#66789a','#5c8048','#355a3c','#fff0dc']].map(k=>[k[0],...k.slice(1).map(hex)]);
+const mix=(p,j)=>{let i=1;while(i<KEY.length-1&&KEY[i][0]<p)i++;const a=KEY[i-1],b=KEY[i],t=Math.max(0,Math.min(1,(p-a[0])/(b[0]-a[0])));return `rgb(${a[j].map((v,q)=>Math.round(v+(b[j][q]-v)*t))})`};
+const h1=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+const vn=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return h1(i)+(h1(i+1)-h1(i))*u};
+const ridge=x=>{const l=x/62,i=Math.floor(l),f=l-i;return h1(i)+(h1(i+1)-h1(i))*f};
+const STARS=Array.from({length:170},(_,i)=>[h1(i+.3),h1(i+7.7)*.62,.5+h1(i+3.1)*1.2]);
+function draw(){
+ const sl=track.scrollLeft,c=sl+W/2,km=kmAt(c);
+ const T=timeAt(km),p=T<SS?(T-DR)/(SS-DR):T<D2?1+(T-SS)/(D2-SS):2+Math.min(1,(T-D2)/45);
+ let g=cx.createLinearGradient(0,0,0,GY);g.addColorStop(0,mix(p,1));g.addColorStop(.58,mix(p,2));g.addColorStop(1,mix(p,3));
+ cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const sa=Math.max(0,Math.min(1,(p-1.05)/.13,(2-p)/.15));if(sa>0){cx.fillStyle='#fff';STARS.forEach(([x,y,r])=>{let q=(x*W-sl*.012)%W;if(q<0)q+=W;cx.globalAlpha=sa*(.4+r*.35);cx.beginPath();cx.arc(q,y*H,r,0,7);cx.fill()});cx.globalAlpha=1}
+ /* the sun rises ahead of you in the east, leaves the top of the frame at midday and sets behind you */
+ const ball=(x,y,r,f)=>{cx.fillStyle=f;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()};
+ let gx,gy,al=0;
+ if(p<1.12){const q=Math.max(0,Math.min(1.12,p));gx=W*(.93-.8*q);gy=GY-H*(.1+1.05*Math.sin(Math.PI*Math.min(1,q))-(q>.9?(q-.9)*1.6:0));al=p>1?1-(p-1)/.12:1-.7*Math.min(1,Math.sin(Math.PI*q)*1.6)}
+ else if(p>1.82){const u=c<G1?0:Math.min(1,(c-G1)/(E0+W/2-G1));gx=W*(.96-.14*u);gy=GY-H*(.45*Math.sqrt(u)-.01);al=Math.min(1,(p-1.82)/.18)}
+ if(al>0){const rr=Math.max(W,H)*.75,q=cx.createRadialGradient(gx,gy,0,gx,gy,rr);q.addColorStop(0,`rgba(255,214,130,${.85*al})`);q.addColorStop(.35,`rgba(255,170,110,${.35*al})`);q.addColorStop(1,'rgba(255,170,110,0)');cx.fillStyle=q;cx.fillRect(0,0,W,GY);
+  ball(gx,gy,Math.min(52,H*.065),p>.9&&p<1.2?'#ffcf8a':'#fff3c4')}
+ if(p>1.1&&p<1.9){cx.globalAlpha=Math.min(1,(p-1.1)/.1,(1.9-p)/.08);const mx=W*(.72-.2*(p-1)),my=Math.max(98,H*.13);ball(mx,my,16,'#f4efdc');ball(mx-5,my-3,3.5,'#d9d3c0');ball(mx+4,my+5,2.6,'#d9d3c0');cx.globalAlpha=1}
+ /* Himalaya, moving with the track so named peaks stay at their longitude */
+ const near=PK.map(k=>({x:X(k.km)-sl,h:H*(.2+(k.m-7700)/14000)})).filter(k=>k.x>-400&&k.x<W+400);
+ const top=x=>{let y=H*(.085+.055*ridge(x+sl)+.02*ridge((x+sl)*3.1));for(const k of near){const d=Math.abs(x-k.x);y=Math.max(y,k.h-d*(.62+.25*h1(Math.floor((x+sl)/23))))}return y};
+ const st=4,off=-(sl%st),ys=[];for(let x=off-st;x<=W+st;x+=st)ys.push([x,GY-top(x)]);
+ near.forEach(k=>ys.push([k.x,GY-k.h]));ys.sort((a,b)=>a[0]-b[0]);
+ cx.beginPath();cx.moveTo(-9,GY);ys.forEach(q=>cx.lineTo(...q));cx.lineTo(W+9,GY);cx.closePath();
+ g=cx.createLinearGradient(0,GY-H*.27,0,GY);g.addColorStop(0,mix(p,8));g.addColorStop(.55,mix(p,4));g.addColorStop(1,mix(p,3));cx.fillStyle=g;cx.fill();
+ /* hills: low on the plains, tall in Darjeeling, Meghalaya and Arunachal */
+ const hill=k=>{const b=(m,w)=>Math.exp(-(((k-m)/w)**2));return .02+.09*b(S[6].km,45)+.1*b(S[9].km,55)+.2*Math.max(0,Math.min(1,(k-S[12].km-20)/110))};
+ [[.35,.0042,5,1],[.7,.0065,5,.62]].forEach(([f,q,j,m],n)=>{cx.beginPath();cx.moveTo(-9,GY+2);
+  for(let x=-8;x<=W+8;x+=8)cx.lineTo(x,GY-H*hill(kmAt(sl+x))*m*(.55+.75*vn((x+sl*f)*q+n*40))-H*.012*vn((x+sl*f)*.03+n));
+  cx.lineTo(W+9,GY+2);cx.closePath();cx.fillStyle=mix(p,n?6:5);cx.fill()});cx.globalAlpha=1;
+ /* ground, river, foreground */
+ cx.fillStyle=mix(p,6);cx.fillRect(0,GY-1,W,H-GY+1);
+ cx.fillStyle=mix(p,3);cx.globalAlpha=.75;cx.beginPath();cx.moveTo(0,H);
+ for(let x=0;x<=W+8;x+=8){const k=kmAt(sl+x),w=Math.max(Math.exp(-(((k-S[3].km)/40)**2)),1/(1+Math.exp((S[8].km-40-k)/14))*(1-.85*Math.exp(-(((k-S[9].km)/45)**2))));cx.lineTo(x,GY+(H-GY)*(.95-.62*w)+4*vn((x+sl)*.02))}
+ cx.lineTo(W+8,H);cx.closePath();cx.fill();cx.globalAlpha=1;
+ cx.fillStyle=mix(p,7);cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W+8;x+=8)cx.lineTo(x,H-(H-GY)*(.3+.26*vn((x+sl*1.35)*.006))-3*h1(Math.floor((x+sl*1.35)/8)));cx.lineTo(W+8,H);cx.closePath();cx.fill();
+ /* road marks: one every 10 km, then every 100 m-long 1 km */
+ const c2=c>=G0;cx.fillStyle='#ffcb05';const s0=c2?G1:I,gap=c2?B:A*10,e=c2?X(TOT,1):X(WK);
+ for(let x=s0+Math.max(0,Math.ceil((sl-s0)/gap))*gap;x<=Math.min(e,sl+W);x+=gap)cx.fillRect(x-sl-1,GY+4,2,9);
+ $('km').textContent=N(km)+' km';$('sc').textContent=c2?'1 pixel = 5 m':'1 pixel = 100 m';
+ $('sun').textContent=(T>=1440?'Day 2, ':'Day 1, ')+tick(T);
+ let ji=0;S.forEach((s,i)=>{if(sx(s)<=c+40)ji=i});if($('jump').selectedIndex!==ji&&document.activeElement!==$('jump'))$('jump').selectedIndex=ji;
+}
+/* ---------- moving ---------- */
+let raf=0,mode=null,pos=0,last=0,mt=0,ht=0;
+const say=s=>{$('msg').textContent=s;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,7000)};
+const stop=()=>{mode=null;clearTimeout(ht);document.body.classList.remove('rec');document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed','false'))};
+const go=x=>{stop();track.scrollLeft=x-W/2};
+track.addEventListener('scroll',()=>{raf=raf||requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
+track.addEventListener('wheel',e=>{if(e.target.closest('.end>div')&&e.target.closest('.end>div').scrollHeight>e.target.closest('.end>div').clientHeight+2&&e.deltaY>0)return;stop();if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();track.scrollLeft+=e.deltaY*(e.deltaMode?32:1)*1.3}},{passive:false});
+track.addEventListener('pointerdown',stop);
+const hide=()=>{clearTimeout(ht);document.body.classList.remove('rec');if(mode&&mode!=='plane')ht=setTimeout(()=>document.body.classList.add('rec'),2200)};
+addEventListener('pointermove',hide);
+addEventListener('keydown',e=>{if(e.target.closest('select,button,a')&&!/^Arrow(Left|Right)$/.test(e.key))return;if(e.target.id==='jump')return;
+ const d={ArrowRight:.45,ArrowLeft:-.45,PageDown:.9,PageUp:-.9,' ':.9}[e.key];
+ if(d){e.preventDefault();stop();track.scrollBy({left:d*W,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(total);else if(e.key==='Escape')stop()});
+function step(t){if(!mode)return;const dt=Math.min(.05,(t-last)/1000);last=t;const c=pos+W/2;let v;
+ if(mode==='plane')v=c<I?300:800/3600*(c>=G0?B:A);
+ else{const n=Math.min(...S.map(s=>Math.abs(sx(s)-c)));v=mode==='fast'?1500:150+430*Math.max(0,Math.min(1,(n-170)/260))}
+ pos=Math.min(total-W,pos+v*dt);track.scrollLeft=pos;
+ if(pos>=total-W-1)return stop();requestAnimationFrame(step)}
+$('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,was=mode;stop();if(was===m)return;
+ mode=m;b.setAttribute('aria-pressed','true');pos=track.scrollLeft>=total-W-2?0:track.scrollLeft;last=performance.now();
+ if(m==='plane')say(`At 800 km/h, a plane moves about 2 pixels a second here. The whole trip would take ${Math.floor(TOT/800)} h ${Math.round(TOT/800%1*60)} min. Try Cruise.`);
+ hide();requestAnimationFrame(step)});
+$('jump').innerHTML=S.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');
+$('jump').addEventListener('change',e=>{const i=+e.target.value;go(i?sx(S[i]):0);e.target.blur()});
+document.addEventListener('click',e=>{if(e.target.id==='home')go(0)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120)});
+build();
+}
+</script>
+
+</body>
+</html>
